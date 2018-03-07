@@ -51,4 +51,5 @@ _wardeploy_ builds on top of [zip push deploy](https://github.com/projectkudu/ku
 The _wardeploy_ feature is currently in preview and has some known issues:
 - The WAR file needs to have a web.xml for the new deployment to be picked up without having to restart the app.
 - Deploying to web apps other than the ROOT webapp is not supported yet.
+
 We are actively working on addressing both these limitations.
