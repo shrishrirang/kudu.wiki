@@ -45,7 +45,7 @@ Invoke-RestMethod -Uri $apiUrl -Headers @{Authorization=("Basic {0}" -f $base64A
 ```
 # How does _wardeploy_ work
 
-_wardeploy_ builds on top of [zip push deploy](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file). In simplest terms, it takes over the unpacking of the WAR file from Tomcat by unpacking the WAR to a temporary location. The unpacked contents are then copied over to the appropriate directory in `/home/site/wwwroot/webapps`. While doing this, only the files that have changed since the previous deployment are copied. This works great with scaled out web apps as Tomcat no more performs the unpacking, thereby eliminating the race conditions.
+_wardeploy_ builds on top of [zip push deploy](https://github.com/projectkudu/kudu/wiki/Deploying-from-a-zip-file). In simplest terms, it takes over the unpacking of the WAR file from Tomcat by unpacking it by itself. The WAR file is unpacked to a temporary location and the unpacked contents are then copied over to the appropriate directory in `/home/site/wwwroot/webapps`. While doing this, only the files that have changed since the previous deployment are copied. This works great with scaled out web apps as Tomcat no more performs the unpacking, thereby eliminating the race conditions.
 
 
 
