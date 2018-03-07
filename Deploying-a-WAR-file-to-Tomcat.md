@@ -3,13 +3,31 @@ This page talks about the _wardeploy_ deployment mechanism for deploying WAR fil
 # Why _wardeploy_
 There are multiple ways to deploy a WAR (Web Application Arhcive) file to an Azure Web App running Tomcat, but the most common one is to use FTP to (drop the WAR file)[https://docs.microsoft.com/en-us/azure/app-service/web-sites-java-add-app] in the `/home/site/wwwroot/webapps` directory. When Tomcat detects the presence of a new WAR file, it unpacks it and loads the web application from the directory the WAR file was unpacked to.
 
-This works great when you have an Azure Web App that isn't [scaled out](https://docs.microsoft.com/en-us/azure/monitoring-and-diagnostics/insights-how-to-scale). When 
+This works great when you have an Azure Web App that isn't [scaled out](https://docs.microsoft.com/en-us/azure/monitoring-and-diagnostics/insights-how-to-scale). However, when you scale out the web app, multiple Tomcat instances race to unpack the WAR file leading to race conditions that may land one or more workers / instances running in a bad state. This issue manifests in different ways, most common being a `404` status code when an incoming request is routed to any of the bad workers.
+
+_wardeploy_ is a deployment mechanism for addressing this problem.
 
 # How to use _wardeploy_
 
-## Using bash
+_wardeploy_ is available as a REST API - `/api/wardeploy` - and can be used to deploy to an Azure Web App running Tomcat on either Windows or Linux. The following sections explain how to use it from bash or Powershell.
 
-## Using Powershell
+## bash
+
+Customize the following script to use you web app, credentials, etc.
+
+```bash
+
+# *** BEGIN *** Customizations
+sitename='siteabc1' # if you site is siteabc1.azurewebsites.net
+username='yourusername'
+password='yourpassword'
+warFilePath='./demo1.war'
+# *** END *** Customizations
+
+curl -X POST -u $username:$password https://$sitename.scm.azurewebsites.net/api/wardeploy --data-binary @$warFilePath
+```
+
+## Powershell
 
 # How does _wardeploy_ work
 
