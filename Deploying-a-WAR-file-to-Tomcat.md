@@ -13,7 +13,7 @@ _wardeploy_ is available as a REST API - `/api/wardeploy` - and can be used to d
 
 ## bash
 
-Customize the following script to use you web app, credentials, etc.
+Customize the following script to use you web app, credentials, etc. Credentials can be either your [user credentials or the site credentials](https://docs.microsoft.com/en-us/azure/app-service/app-service-deployment-credentials)
 
 ```bash
 
@@ -29,5 +29,19 @@ curl -X POST -u $username:$password https://$sitename.scm.azurewebsites.net/api/
 
 ## Powershell
 
+Customize the following script to use you web app, credentials, etc. Credentials can be either your [user credentials or the site credentials](https://docs.microsoft.com/en-us/azure/app-service/app-service-deployment-credentials)
+
+```powershell
+# *** BEGIN *** Customizations
+$sitename='siteabc1'
+$username='yourusername'
+$password='yourpassword'
+$warFilePath='D:\demo\demo1.war'
+# *** END *** Customizations
+
+$base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(("{0}:{1}" -f $username, $password)))
+$apiUrl = "https://$sitename.scm.azurewebsites.net/api/wardeploy"
+Invoke-RestMethod -Uri $apiUrl -Headers @{Authorization=("Basic {0}" -f $base64AuthInfo)} -Method POST -InFile $warFilePath -ContentType "multipart/form-data"
+```
 # How does _wardeploy_ work
 
