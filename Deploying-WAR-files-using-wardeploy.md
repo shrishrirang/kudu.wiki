@@ -9,7 +9,7 @@ _wardeploy_ is a deployment mechanism for addressing this problem.
 
 # How to use _wardeploy_
 
-_wardeploy_ is available as a REST API - `/api/wardeploy` - and can be used to deploy to an Azure Web App running Tomcat on either Windows or Linux. The following sections explain how to use it from bash or Powershell.
+_wardeploy_ is available as a REST API - `/api/wardeploy` - and can be used to deploy to an Azure Web App running Tomcat on either Windows or Linux. The following sections explain how to use it from bash and Powershell.
 
 ## bash
 
