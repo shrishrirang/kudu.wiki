@@ -33,7 +33,7 @@ Run the following script after editing the placeholder values for web app name, 
 
 ```powershell
 # *** BEGIN *** Customizations
-$sitename='siteabc1'
+$sitename='siteabc1' # if you site is siteabc1.azurewebsites.net
 $username='yourusername'
 $password='yourpassword'
 $warFilePath='D:\test1.war'
