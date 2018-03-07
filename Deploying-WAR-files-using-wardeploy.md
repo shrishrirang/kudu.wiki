@@ -21,7 +21,7 @@ Run the following script after editing the placeholder values for web app name, 
 sitename='siteabc1' # if you site is siteabc1.azurewebsites.net
 username='yourusername'
 password='yourpassword'
-warFilePath='./demo1.war'
+warFilePath='./test1.war'
 # *** END *** Customizations
 
 curl -X POST -u $username:$password https://$sitename.scm.azurewebsites.net/api/wardeploy --data-binary @$warFilePath
@@ -36,7 +36,7 @@ Run the following script after editing the placeholder values for web app name, 
 $sitename='siteabc1'
 $username='yourusername'
 $password='yourpassword'
-$warFilePath='D:\demo\demo1.war'
+$warFilePath='D:\test1.war'
 # *** END *** Customizations
 
 $base64AuthInfo = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(("{0}:{1}" -f $username, $password)))
