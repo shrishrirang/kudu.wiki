@@ -13,7 +13,7 @@ _wardeploy_ is available as a REST API - `/api/wardeploy` - and can be used to d
 
 ## bash
 
-Customize the following script to use you web app, credentials, etc. Credentials can be either your [user credentials or the site credentials](https://docs.microsoft.com/en-us/azure/app-service/app-service-deployment-credentials)
+Run the following script after editing the placeholder values for web app name, credentials, etc. Credentials can be either your [user credentials or the site credentials](https://docs.microsoft.com/en-us/azure/app-service/app-service-deployment-credentials)
 
 ```bash
 
@@ -29,7 +29,7 @@ curl -X POST -u $username:$password https://$sitename.scm.azurewebsites.net/api/
 
 ## Powershell
 
-Customize the following script to use you web app, credentials, etc. Credentials can be either your [user credentials or the site credentials](https://docs.microsoft.com/en-us/azure/app-service/app-service-deployment-credentials)
+Run the following script after editing the placeholder values for web app name, credentials, etc. Credentials can be either your [user credentials or the site credentials](https://docs.microsoft.com/en-us/azure/app-service/app-service-deployment-credentials)
 
 ```powershell
 # *** BEGIN *** Customizations
